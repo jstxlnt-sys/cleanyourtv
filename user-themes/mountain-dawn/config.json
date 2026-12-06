@@ -1,0 +1,22 @@
+{
+  "wallpaper": true,
+  "wallpaper_rotation_minutes": 0,
+  "wallpaper_dim": 0,
+  "background_color": "#0B1214",
+  "accent_color": "#F2A65A",
+  "columns": 6,
+  "dock_apps": [
+    "com.amazon.amazonvideo.livingroom",
+    "com.google.android.youtube.tv",
+    "in.startv.hotstar",
+    "com.sony.dtv.tvx",
+    "org.videolan.vlc",
+    "com.android.vending"
+  ],
+  "fill_dock": false,
+  "dock_title": false,
+  "dock_glass": false,
+  "dock_opacity": 55,
+  "ambient_glow": false,
+  "rows_below_dock": 0
+}
