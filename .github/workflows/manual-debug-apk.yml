@@ -20,11 +20,18 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Install Android SDK packages
+      - name: Prepare Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: 'no'
+          log-accepted-android-sdk-licenses: false
 
       - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses
+        shell: bash
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses
+          exit "${PIPESTATUS[1]}"
 
       - name: Install requested Android platform and build tools
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
@@ -35,14 +42,13 @@ jobs:
 
       - name: Collect APK and selected theme
         run: |
-          mkdir -p dist
+          mkdir -p dist/user-themes
           cp launcher/app/build/outputs/apk/debug/app-debug.apk dist/app-debug.apk
-          cp -R user-themes/mountain-dawn dist/mountain-dawn
+          cp -R user-themes/mountain-dawn dist/user-themes/mountain-dawn
 
-      - name: Upload APK artifact
+      - name: Upload downloadable artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cleanyourtv-debug-apk
+          name: cleanyourtv-debug-apk-and-theme
           path: dist/
-          if-no-files-found: error
           retention-days: 14
