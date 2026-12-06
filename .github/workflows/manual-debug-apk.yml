@@ -23,7 +23,7 @@ jobs:
       - name: Prepare Android SDK
         uses: android-actions/setup-android@v3
         with:
-          accept-android-sdk-licenses: 'no'
+          accept-android-sdk-licenses: false
           log-accepted-android-sdk-licenses: false
 
       - name: Accept Android SDK licenses
